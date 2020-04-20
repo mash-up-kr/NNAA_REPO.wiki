@@ -23,10 +23,10 @@
 ## User
 | Path            | Method | Description                                                      |
 |-----------------|--------|------------------------------------------------------------------|
-| `/api/v0/plans` | GET    | Returns your user's plans as JSON.                               |
-### Index
-A call to this API Method will retrieve a list of all viewable DMPonline templates.  The output will be in the following format:
-```javascript
+| `/user/bookmark` | GET    | 즐겨찾기한 질문들 보여주기                              |
+
+Request
+```json
 {
     "templates": [
     {
@@ -55,14 +55,8 @@ A call to this API Method will retrieve a list of all viewable DMPonline templat
     ]
 }
 ```
-
-## Guidance
-| Command | Method | Route            | Description                                                      |
-|---------|--------|------------------|------------------------------------------------------------------|
-| Index   | GET    |/api/v0/guidances | Returns a list of all guidances for your organisation, and the managing organisation, sorted by guidance group|
-### Index
-A call to this API method will return a list of all viewable guidances.  These will include your organisation's guidance, and any public guidance within the tool.  The guidance entries are sorted by guidance_group, and include information about the theme for a given guidance.  The response data will be in the following format:
-```javascript
+Response
+```json
 {
     "guidance_groups": [
     {
@@ -90,28 +84,6 @@ A call to this API method will return a list of all viewable guidances.  These w
 ```
 
 ## Plans
-
-
-This API allows you to retrieve your user's plans as a JSON file so that you can import aspects of the plan into local research data management systems or do analysis of a large set of plans.
-
-Note that this API pages its results and can only return 100 plans per request. To retrieve anything beyond the first 100 plans you will need to specify a page. For example: `/api/v0/plans?page=2`
-
-You can filter the results of this API by passing along date restrictions:
-- created_after - Will only returns plans created after the specified date. For example `/api/v0/plans?created_after=2019-01-01`
-- created_before - Will only returns plans created before the specified date. For example `/api/v0/plans?created_before=2019-01-01`
-- updated_after - Will only returns plans updated after the specified date. For example `/api/v0/plans? updated_after =2019-01-01`
-- updated_before - Will only returns plans updated before the specified date. For example `/api/v0/plans? updated_before =2019-01-01`
-
-You can also filter the results by passing along any combination of the following:
-- specific templates - Will only return the plans matching the template ids you specify. For example `/api/v0/plans?template=184`
-- specific users - Will only return the plans associated with the user ids you specify. For example `/api/v0/plans?user=15`
-- specific plans - Will only return the plans matching the ids you specify. For example `/api/v0/plans?plan=15`
-
-With any of these last three keys, you can instead express multiple of the same key by appending `[]` to the key.  For example `/api/v0/plans?user[]=15&user[]=16&user=[78]`
-
-Note that you can combine these filters. For example: 
-  `/api/v0/plans?template[]=187&template[]=199&created_after=2019-10-01`
-
 ```json
 [
   {
