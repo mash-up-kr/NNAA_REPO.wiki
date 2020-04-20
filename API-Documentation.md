@@ -1,10 +1,12 @@
 # 너나알아 API 명세
 
 ## Table of Contents
-1. [USER](#shared-headers)
-2. [QUESTION](#templates)
-3. [QUESTIONNAIRE](#guidance)
-4. [FRIEND](#plans)
+0. [SHARED HEADERS](#shared-headers)
+
+1. [USER](#user)
+2. [QUESTION](#question)
+3. [QUESTIONNAIRE](#questionnaire)
+4. [FRIEND](#friend)
 
 ## Shared Headers
 로그인 없이 이용할 수 있는 API : 넣어줄 헤더값 없음.
@@ -16,14 +18,12 @@
 
 그 외 로그인한 유저만 이용할 수 있는 API : 아래값들을 필수로 넣어주어야 함.
  - "id=<USER_ID>"
- - "token=<TOKEN>"
+ - "token=<API_TOKEN>"
 
-In the first, the <API_TOKEN> is found on the 'edit profile' page, as mentioned above.  This is used to authenticate the user, and determine which API endpoints they have the ability to use.
-
-## Templates
-| Command | Method | Route           | Description                                                      |
-|---------|--------|-----------------|------------------------------------------------------------------|
-| Index   | GET    |/api/v0/templates| Returns a list of all published templates, sorted by organization|
+## User
+| Path            | Method | Description                                                      |
+|-----------------|--------|------------------------------------------------------------------|
+| `/api/v0/plans` | GET    | Returns your user's plans as JSON.                               |
 ### Index
 A call to this API Method will retrieve a list of all viewable DMPonline templates.  The output will be in the following format:
 ```javascript
@@ -91,9 +91,6 @@ A call to this API method will return a list of all viewable guidances.  These w
 
 ## Plans
 
-| Path            | Method | Description                                                      |
-|-----------------|--------|------------------------------------------------------------------|
-| `/api/v0/plans` | GET    | Returns your user's plans as JSON.                               |
 
 This API allows you to retrieve your user's plans as a JSON file so that you can import aspects of the plan into local research data management systems or do analysis of a large set of plans.
 
