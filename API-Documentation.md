@@ -9,7 +9,7 @@ The API currently has 4 endpoints: Plans, Guidance, Templates, and Statistics.  
 
 ## Shared Headers
 로그인 없이 이용할 수 있는 API : 
-그 외 로그인한 유저만 이용할 수 있는 API에는 아래값들을 필수로 넣어주어야 함.
+그 외 로그인한 유저만 이용할 수 있는 API : 아래값들을 필수로 넣어주어야 함.
  - "id=<USER_ID>"
  - "token=<TOKEN>"
 
