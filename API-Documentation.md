@@ -23,155 +23,103 @@
 ## User
 | Path            | Method | Description                                                      |
 |-----------------|--------|------------------------------------------------------------------|
-| `/user/bookmark` | GET    | 즐겨찾기한 질문들 보여주기                              |
+| `/user/bookmark` | GET    | 즐겨찾기한 질문들 보여주기                                            |
+Response
+```json
+[
+    {
+        "id": "1156013062",
+        "content": "가장 좋아하는 음식이 뭐야?",
+        "category": "연인",
+        "type": "주관식",
+        "choices": null
+    },
+    {
+        "id": "2091105911",
+        "content": "사전투표했니?",
+        "category": "친구",
+        "type": "OX",
+        "choices": null
+    }
+]
+```
+## Question
+| Path            | Method | Description                                                      |
+|-----------------|--------|------------------------------------------------------------------|
+| `/question/random` | GET    | 기본 세팅될 질문들                                           |
+Request
+```json
+[
+    {
+        "id": null,
+        "type": "주관식",
+        "content": "노후대비는 어떻게 하고 계신가요?",
+        "choices": null,
+        "isBookmarked": false
+    },
+    {
+        "id": null,
+        "type": "주관식",
+        "content": "가장 좋아하는 음식은 뭐에요?",
+        "choices": null,
+        "isBookmarked": false
+    },
+    {
+        "id": null,
+        "type": "주관식",
+        "content": "딸/아들을 키우면서 가장 즐거웠던 일은 뭐에요?",
+        "choices": null,
+        "isBookmarked": false
+    },
+    {
+        "id": null,
+        "type": "주관식",
+        "content": "절대로 되풀이하고 싶지 않은 일이 있어요?",
+        "choices": null,
+        "isBookmarked": false
+    },
+    {
+        "id": null,
+        "type": "주관식",
+        "content": "아빠가 가장 인상깊게 본 영화는 무엇인가요?",
+        "choices": null,
+        "isBookmarked": false
+    },
+    {
+        "id": null,
+        "type": "주관식",
+        "content": "즐겨 듣는 음악은 뭐에요?",
+        "choices": null,
+        "isBookmarked": false
+    },
+    {
+        "id": null,
+        "type": "주관식",
+        "content": "어린시절 아빠의 별명은 무엇이 었나요?",
+        "choices": null,
+        "isBookmarked": false
+    }
+]
+```
+Response
+```json
+
+```
+
+## Questionnaire
+| Path            | Method | Description                                                      |
+|-----------------|--------|------------------------------------------------------------------|
+| `/user/bookmark` | GET    | 즐겨찾기한 질문들 보여주기                                            |
 
 Request
 ```json
 {
     "templates": [
-    {
-        “organisation_name”:  <string>,
-        “organisation_id”:    <integer>,
-        "is_funder":          <boolean>,
-        “organisation_templates”: [
-        {
-            “title”:        <string>,
-            “id”:           <integer>,
-            "description":  <string>,
-        },
-        {...},
-        ],
-        "customized_templates": [
-        {
-            "title":             <string>,
-            "id":                <integer>,
-            "customization_of":  <integer>,
-            "description":       <string>,
-        },
-        {...},
-        ],
-    }, 
-    {...}
-    ]
-}
+
 ```
 Response
 ```json
-{
-    "guidance_groups": [
-    {
-        "name":  <string>,
-        "id":    <integer>,
-        "optional":  <boolean>,
-        "updated":   <datetime>,
-        "guidances": [
-        {
-            "text":  <string>,
-            "updated":  <datetime>,
-            "themes": [
-            {
-                "title": <string>
-            },
-            {...}
-            ]
-        },
-        {...}
-        ]
-    },
-    {...}
-    ]
-}
-```
 
-## Plans
-```json
-[
-  {
-    "id": 71,
-    "title": "Sample plan",
-    "grant_number": null,
-    "last_updated": "2019-10-15 22:30:42 UTC",
-    "creation_date": "2019-10-02 22:21:30 UTC",
-    "template": {
-      "title": "NSF-GEN: Generic",
-      "id": 187
-    },
-    "funder": {
-      "name": "National Science Foundation (NSF)"
-    },
-    "principal_investigator": {
-      "name": null,
-      "email": null,
-      "phone": null
-    },
-    "data_contact": {
-      "name": null,
-      "email": null,
-      "phone": null
-    },
-    "users": [
-      {
-        "email": "tester@example.org"
-      }
-    ],
-    "description": null,
-    "plan_content": [
-      {
-        "title": "Data Management Plan",
-        "description": null,
-        "sections": [
-          {
-            "title": "Types of data produced",
-            "description": null,
-            "number": 1,
-            "questions": [
-              {
-                "text": "<p>Types of data, samples, physical collections, software, curriculum materials, and other materials to be produced in the course of the project.</p>",
-                "number": 1,
-                "format": "Text area",
-                "option_based": false,
-                "themes": [
-                  {
-                    "theme": "Data collection"
-                  }
-                ],
-                "answered": true,
-                "answer": {
-                  "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed fringilla ante eget lacus semper nec fermentum dolor lacinia. Cras ac risus sit amet eros faucibus fermentum nec at leo? Cras metus augue, vestibulum sit amet interdum in, semper in augue. Etiam nec laoreet dolor! Proin congue risus id leo vehicula semper. Suspendisse congue lectus ac libero condimentum pharetra? Etiam tortor nulla; bibendum condimentum ultrices vel, lacinia id nibh. Duis varius bibendum nisl, ut dictum odio hendrerit nec. In est ligula, egestas eu pretium id; euismod vel enim. Donec dapibus laoreet magna at euismod. Curabitur ipsum quam, placerat vel convallis id, ultrices eget enim. Phasellus ipsum lacus; placerat tincidunt dignissim ut, vulputate vel felis. Donec libero enim, lacinia faucibus adipiscing non; fermentum vitae turpis. Phasellus sed feugiat nisi?"
-                }
-              }
-            ]
-          },
-          {
-            "title": "Data and metadata standards ",
-            "description": null,
-            "number": 2,
-            "questions": [
-              {
-                "text": "<p>Standards to be used for data and metadata format and content (where existing standards are absent or deemed inadequate, this should be documented along with any proposed solutions or remedies).</p>",
-                "number": 1,
-                "format": "Text area",
-                "option_based": false,
-                "themes": [
-                  {
-                    "theme": "Data format"
-                  },
-                  {
-                    "theme": "Metadata & documentation"
-                  }
-                ],
-                "answered": true,
-                "answer": {
-                  "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed fringilla ante eget lacus semper nec fermentum dolor lacinia. Cras ac risus sit amet eros faucibus fermentum nec at leo? Cras metus augue, vestibulum sit amet interdum in, semper in augue. Etiam nec laoreet dolor! Proin congue risus id leo vehicula semper. Suspendisse congue lectus ac libero condimentum pharetra? Etiam tortor nulla; bibendum condimentum ultrices vel, lacinia id nibh. Duis varius bibendum nisl, ut dictum odio hendrerit nec. In est ligula, egestas eu pretium id; euismod vel enim. Donec dapibus laoreet magna at euismod. Curabitur ipsum quam, placerat vel convallis id, ultrices eget enim. Phasellus ipsum lacus; placerat tincidunt dignissim ut, vulputate vel felis. Donec libero enim, lacinia faucibus adipiscing non; fermentum vitae turpis. Phasellus sed feugiat nisi?"
-                }
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  }
-]
 ```
 
 | Command | Method | Route            | Description                                                      |
