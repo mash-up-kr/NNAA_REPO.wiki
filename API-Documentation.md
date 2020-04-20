@@ -8,9 +8,10 @@ The API currently has 4 endpoints: Plans, Guidance, Templates, and Statistics.  
 4. [FRIEND](#plans)
 
 ## Shared Headers
-For all api calls, the following headers are expected:
- - “Authorization:Token token=<API_TOKEN>”
- - "Content-Type: application/json"
+로그인 없이 이용할 수 있는 API : 
+그 외 로그인한 유저만 이용할 수 있는 API에는 아래값들을 필수로 넣어주어야 함.
+ - "id=<USER_ID>"
+ - "token=<TOKEN>"
 
 In the first, the <API_TOKEN> is found on the 'edit profile' page, as mentioned above.  This is used to authenticate the user, and determine which API endpoints they have the ability to use.
 
