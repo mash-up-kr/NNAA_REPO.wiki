@@ -1,5 +1,4 @@
 # 너나알아 API 명세
-The API currently has 4 endpoints: Plans, Guidance, Templates, and Statistics.  In order to use the API, permissions for each endpoint must be given to your organization, and an API token must display on your 'edit profile' page.  This token is used to authenticate, and is passed through as an Authorization Token header in calls made to the API.  The API will always respond in JSON, and arguments to the Plans endpoint will also be in JSON.  
 
 ## Table of Contents
 1. [USER](#shared-headers)
@@ -8,7 +7,13 @@ The API currently has 4 endpoints: Plans, Guidance, Templates, and Statistics.  
 4. [FRIEND](#plans)
 
 ## Shared Headers
-로그인 없이 이용할 수 있는 API : 
+로그인 없이 이용할 수 있는 API : 넣어줄 헤더값 없음.
+- POST /user/email/sign_in 로그인(이메일)
+- GET /user/social 소셜로그인(카카오/페이스북)
+- POST /user/email/sign_up 회원가입(이메일)
+- GET /user/password/email 비밀번호 재설정 이메일 보내기
+- POST /user/password/email 재설정 이메일을 거쳐온 후 비번 재설정
+
 그 외 로그인한 유저만 이용할 수 있는 API : 아래값들을 필수로 넣어주어야 함.
  - "id=<USER_ID>"
  - "token=<TOKEN>"
