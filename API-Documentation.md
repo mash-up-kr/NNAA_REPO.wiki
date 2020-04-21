@@ -91,6 +91,12 @@ Response
 ```
 
 ## Questionnaire
+completeFlag : 문제지 첫 생성시 false. 유저가 등록한 답변이 문제의 개수와 일치하게 되면 true 로 바뀜
+createdAt: 문제지 생성한 날짜
+updatedAt: 유저가 답변을 등록한 가장 최근의 날짜
+answeredAt: 문제지 답변을 완료하여 전송을 누른 날짜
+(답변을 모두 해야만 전송할 수 있는지에 대해서는 미정)
+
 | Path            | Method | Description                                                      |
 |-----------------|--------|------------------------------------------------------------------|
 | `/questionnaire` | POST   | 질문지 보내기                                          |
