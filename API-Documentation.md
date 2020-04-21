@@ -45,7 +45,7 @@ Response
 ]
 ```
 ## Question
-| Path | Method | Description          |                                                      |
+| Path    | Method | Description      |                                                                  |
 |---------|--------|------------------|------------------------------------------------------------------|
 | `/question/random` | GET   | 기본 세팅될 질문들    | default size=10 |
 
@@ -53,8 +53,10 @@ Request
 ```json
 QueryParameter
 
-?category=아빠&size=30
+?category=아빠&size=4
 ```
+
+Response
 ```json
 [
     {
@@ -92,15 +94,21 @@ Response
 
 ```
 
-| Path            | Method | Description                                                      |
-|-----------------|--------|------------------------------------------------------------------|
-| `/question/random` | GET    | 기본 세팅될 질문들                                           |
 
 
 ## Questionnaire
-| Path | Method | Description          |                                                      |
-|---------|--------|------------------|------------------------------------------------------------------|
-| `/user/bookmark` | GET   | 즐겨찾기한 질문들 보여주기    | default size=10 |
+| Path            | Method | Description                                                      |
+|-----------------|--------|------------------------------------------------------------------|
+| `/questionnaire` | POST   | 질문지 보내기                                          |
+| Path            | Method | Description                                                      |
+|-----------------|--------|------------------------------------------------------------------|
+| `/questionnaire/{questionnaireId}` | GET    | 질문지 보기                                           |
+| Path            | Method | Description                                                      |
+|-----------------|--------|------------------------------------------------------------------|
+| `/questionnaire/{questionnaireId}` | PUT    | 질문지에 답변하기                                         |
+
+
+
 Request
 ```json
 {
