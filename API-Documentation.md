@@ -137,14 +137,14 @@ Response
   "questions": {
     "1": {
       "id": null,
-      "type": "OX"
+      "type": "OX",
       "content": "엄마가 아빠보다 더 좋다",
       "choices": null,
       "isBookmarked": false
     },
     "2": {
       "id": "string",
-      "type": "주관식"
+      "type": "주관식",
       "content": "요새 제일 큰 고민이 뭐야?",
       "choices": null,
       "isBookmarked": true
@@ -168,48 +168,119 @@ Response
   "answeredAt": null
 }
 ```
+| Path            | Method | Description                                                      |
+|-----------------|--------|------------------------------------------------------------------|
+| `/questionnaire/{questionnaireId}` | PUT    | 질문지에 답변하기                              |
 
+Request
+```json
+{
+  "answers": {
+    "1": "O",
+    "2": "고민고민"
+  },
+  "updatedAt": "2020-04-21T01:08:25.446Z"
+}
+```
+Response
+```json
+{
+  "id": "string",
+  "category": "동생",
+  "createUserId": "5e99327591b0386c2dab9800",
+  "createUserName": "테스트1",
+  "receiverId": "5e993a2e91b0386c2dab9807",
+  "receiverName": "테스트2",
+  "createdAt": "2020-04-17T05:14:43.856Z",
+  "questions": {
+    "1": {
+      "id": null,
+      "type": "OX",
+      "content": "엄마가 아빠보다 더 좋다",
+      "choices": null,
+      "isBookmarked": false
+    },
+    "2": {
+      "id": "string",
+      "type": "주관식",
+      "content": "요새 제일 큰 고민이 뭐야?",
+      "choices": null,
+      "isBookmarked": true
+    },
+    "3": {
+      "id": "string",
+      "type": "객관식",
+      "content": "내가 선물을 준다면 가장 받고 싶은 선물은?",
+      "choices": {
+        "a": "명품",
+	"b": "현금",
+	"c": "내가 쓴 손편지",
+	"d": "나의 진실한 마음"
+      },
+      "isBookmarked": true
+    }
+  },
+  "answers": {
+    "1": "O",
+    "2": "고민고민"
+  },
+  "completeFlag": false,
+  "updatedAt": "2020-04-21T01:08:25.446Z",
+  "answeredAt": null
+}
+```
 | Path            | Method | Description                                                      |
 |-----------------|--------|------------------------------------------------------------------|
 | `/questionnaire/{questionnaireId}` | GET    | 질문지 보기                                           |
 
 Response
 ```json
-
-```
-
-Response
-```json
-
-```
-
-
-| Path            | Method | Description                                                      |
-|-----------------|--------|------------------------------------------------------------------|
-| `/questionnaire/{questionnaireId}` | PUT    | 질문지에 답변하기                                         |
-
-Response
-```json
-
-```
-Response
-```json
-
-```
-
-
-Request
-```json
 {
-    "templates": [
-
+  "id": "string",
+  "category": "동생",
+  "createUserId": "5e99327591b0386c2dab9800",
+  "createUserName": "테스트1",
+  "receiverId": "5e993a2e91b0386c2dab9807",
+  "receiverName": "테스트2",
+  "createdAt": "2020-04-17T05:14:43.856Z",
+  "questions": {
+    "1": {
+      "id": null,
+      "type": "OX",
+      "content": "엄마가 아빠보다 더 좋다",
+      "choices": null,
+      "isBookmarked": false
+    },
+    "2": {
+      "id": "string",
+      "type": "주관식",
+      "content": "요새 제일 큰 고민이 뭐야?",
+      "choices": null,
+      "isBookmarked": true
+    },
+    "3": {
+      "id": "string",
+      "type": "객관식",
+      "content": "내가 선물을 준다면 가장 받고 싶은 선물은?",
+      "choices": {
+        "a": "명품",
+	"b": "현금",
+	"c": "내가 쓴 손편지",
+	"d": "나의 진실한 마음"
+      },
+      "isBookmarked": true
+    }
+  },
+  "answers": {
+    "1": "O",
+    "2": "고민고민",
+    "3": "2"
+  }
+  "completeFlag": true,
+  "updatedAt": "2020-04-21T01:08:25.446Z",
+  "answeredAt": null
+}
 ```
-Response
-```json
-
-```
-
-
 
 ## Statistics
 | Command           | Method | Route                                | Description                                |
@@ -218,46 +289,4 @@ Response
 | using_template    | GET    | /api/v0/statistics/using_template    | Number of plans based off of un-customized templates your organisation has created |
 | plans_by_template | GET    | /api/v0/statistics/plans_by_template | Number of plans created by your organisation's users, sorted by template|
 | plans             | GET    | /api/v0/statistics/plans             | Generic metadata about all plans created by all users from your organisation |
-
-All methods from the statistics endpoint will take additional arguments as query string in order to limit the dates between which the statistic is calculated.  Two arguments are accepted, both in the format of dates of the form YYYY-MM-DD, for example, 2017-04-01.  Arguments accepted are:
- - start_date
- - end_date
-
-### Users Joined
-This API method returns the number of users who have joined your organisation.  Return format is:
-```javascript
-{
-    "users_joined":  <integer>
-}
-```
-
-### Using Template
-This API method returns the number of plans created, by any user of the tool, based on templates created by your organisation.  The return format is:
-```javascript
-{
-    "templates": [
-    {
-        "template_name":  <string>
-        "template_id":    <integer>
-        "template_uses":  <integer>
-    },
-    {...}
-    ]
-}
-```
-
-### Plans By Template
-This API method returns the number of plans created, by users of your organisation, ordered by template.  The return format is:
-```javascript
-{
-    "templates": [
-    {
-        "template_name":  <string>
-        "template_id":    <integer>
-        "template_uses":  <integer>
-    },
-    {...}
-    ]
-}
-```
 
