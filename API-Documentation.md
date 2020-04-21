@@ -95,14 +95,88 @@ Response
 |-----------------|--------|------------------------------------------------------------------|
 | `/questionnaire` | POST   | 질문지 보내기                                          |
 
+Request
+```json
+{
+  "category": "동생",
+  "createdAt": "2020-04-17T05:14:43.856Z",
+  "questions": {
+      "1": {
+	  "type": "OX",
+	  "content": "엄마가 아빠보다 더 좋다"
+      },
+      "2": {
+	  "type": "주관식",
+	  "content": "요새 제일 큰 고민이 뭐야?"
+      },
+      "3": {
+	  "type": "객관식",
+	  "content": "내가 선물을 준다면 가장 받고 싶은 선물은?",
+	  "choices": {
+	      "a": "명품",
+	      "b": "현금",
+	      "c": "내가 쓴 손편지",
+	      "d": "나의 진실한 마음"
+	  }
+      }
+  },
+  "receiverId": "5e993a2e91b0386c2dab9807"
+}
+```
+
 Response
 ```json
-
+{
+  "id": "string",
+  "category": "동생",
+  "createUserId": "5e99327591b0386c2dab9800",
+  "createUserName": "테스트1",
+  "receiverId": "5e993a2e91b0386c2dab9807",
+  "receiverName": "테스트2",
+  "createdAt": "2020-04-17T05:14:43.856Z",
+  "questions": {
+    "1": {
+      "id": null,
+      "type": "OX"
+      "content": "엄마가 아빠보다 더 좋다",
+      "choices": null,
+      "isBookmarked": false
+    },
+    "2": {
+      "id": "string",
+      "type": "주관식"
+      "content": "요새 제일 큰 고민이 뭐야?",
+      "choices": null,
+      "isBookmarked": true
+    },
+    "3": {
+      "id": "string",
+      "type": "객관식",
+      "content": "내가 선물을 준다면 가장 받고 싶은 선물은?",
+      "choices": {
+        "a": "명품",
+	"b": "현금",
+	"c": "내가 쓴 손편지",
+	"d": "나의 진실한 마음"
+      },
+      "isBookmarked": true
+    }
+  },
+  "answers": null,
+  "completeFlag": false,
+  "updatedAt": null,
+  "answeredAt": null
+}
 ```
 
 | Path            | Method | Description                                                      |
 |-----------------|--------|------------------------------------------------------------------|
 | `/questionnaire/{questionnaireId}` | GET    | 질문지 보기                                           |
+
+Response
+```json
+
+```
 
 Response
 ```json
@@ -118,7 +192,10 @@ Response
 ```json
 
 ```
+Response
+```json
 
+```
 
 
 Request
