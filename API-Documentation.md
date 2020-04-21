@@ -45,34 +45,18 @@ Response
 ]
 ```
 ## Question
-| Path            | Method | Description                                                      |
-|-----------------|--------|------------------------------------------------------------------|
-| `/question/random` | GET    | 기본 세팅될 질문들                                           |
+| Path | Method | Description          |                                                      |
+|---------|--------|------------------|------------------------------------------------------------------|
+| `/question/random` | GET   | 기본 세팅될 질문들    | default size=10 |
 
 Request
 ```json
+QueryParameter
+
+?category=아빠&size=30
+```
+```json
 [
-    {
-        "id": null,
-        "type": "주관식",
-        "content": "노후대비는 어떻게 하고 계신가요?",
-        "choices": null,
-        "isBookmarked": false
-    },
-    {
-        "id": null,
-        "type": "주관식",
-        "content": "가장 좋아하는 음식은 뭐에요?",
-        "choices": null,
-        "isBookmarked": false
-    },
-    {
-        "id": null,
-        "type": "주관식",
-        "content": "딸/아들을 키우면서 가장 즐거웠던 일은 뭐에요?",
-        "choices": null,
-        "isBookmarked": false
-    },
     {
         "id": null,
         "type": "주관식",
@@ -108,11 +92,15 @@ Response
 
 ```
 
-## Questionnaire
 | Path            | Method | Description                                                      |
 |-----------------|--------|------------------------------------------------------------------|
-| `/user/bookmark` | GET    | 즐겨찾기한 질문들 보여주기                                            |
+| `/question/random` | GET    | 기본 세팅될 질문들                                           |
 
+
+## Questionnaire
+| Path | Method | Description          |                                                      |
+|---------|--------|------------------|------------------------------------------------------------------|
+| `/user/bookmark` | GET   | 즐겨찾기한 질문들 보여주기    | default size=10 |
 Request
 ```json
 {
