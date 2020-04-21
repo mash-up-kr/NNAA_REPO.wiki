@@ -287,12 +287,3 @@ Response
   "answeredAt": null
 }
 ```
-
-## Statistics
-| Command           | Method | Route                                | Description                                |
-|-------------------|--------|--------------------------------------|--------------------------------------------|
-| users_joined      | GET    | /api/v0/statistics/users_joined      | Number of users who have joined your organisation|
-| using_template    | GET    | /api/v0/statistics/using_template    | Number of plans based off of un-customized templates your organisation has created |
-| plans_by_template | GET    | /api/v0/statistics/plans_by_template | Number of plans created by your organisation's users, sorted by template|
-| plans             | GET    | /api/v0/statistics/plans             | Generic metadata about all plans created by all users from your organisation |
-
