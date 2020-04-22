@@ -258,14 +258,14 @@ Response
       "isBookmarked": false
     },
     "2": {
-      "id": "string",
+      "id": "971197296",
       "type": "주관식",
       "content": "요새 제일 큰 고민이 뭐야?",
       "choices": null,
       "isBookmarked": true
     },
     "3": {
-      "id": "string",
+      "id": "-777826089",
       "type": "객관식",
       "content": "내가 선물을 준다면 가장 받고 싶은 선물은?",
       "choices": {
